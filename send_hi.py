@@ -3,16 +3,26 @@ import os
 from telethon import TelegramClient
 from telethon.sessions import StringSession
 
-API_ID = int(os.environ.get("TG_API_ID", "2040"))
-API_HASH = os.environ.get("TG_API_HASH", "b18441a1ff607e10a989891a5462e627")
-SESSION_STR = os.environ["TG_SESSION"]  # سيشن الحساب الثاني @WwWwWwZ
-TARGET_USER = os.environ[
-    "TARGET_USER"
-]  # آيدي أو يوزر حسابك الأساسي الذي ستصله الرسالة
-MESSAGE_TEXT = os.environ.get("MESSAGE_TEXT", "مرحبا ايشي")
+raw_api_id = os.environ.get("TG_API_ID", "").strip()
+API_ID = int(raw_api_id) if raw_api_id else 2040
+API_HASH = (
+    os.environ.get("TG_API_HASH", "").strip()
+    or "b18441a1ff607e10a989891a5462e627"
+)
+SESSION_STR = os.environ.get("TG_SESSION", "").strip()
+TARGET_USER = os.environ.get("TARGET_USER", "").strip()
+MESSAGE_TEXT = os.environ.get("MESSAGE_TEXT", "").strip() or "مرحبا ايشي"
 
 
 async def main():
+  if not SESSION_STR:
+    print("❌ خطأ: متغير TG_SESSION فارغ أو غير موجود.")
+    return
+
+  if not TARGET_USER:
+    print("❌ خطأ: متغير TARGET_USER فارغ أو غير موجود.")
+    return
+
   async with TelegramClient(
       StringSession(SESSION_STR), API_ID, API_HASH
   ) as client:
