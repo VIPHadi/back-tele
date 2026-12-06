@@ -1,0 +1,33 @@
+name: Say Hi From Second Account
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "نص الرسالة"
+        required: false
+        default: "مرحبا ايشي"
+
+jobs:
+  send-message:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Telethon
+        run: pip install telethon
+
+      - name: Send message
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          TARGET_USER: ${{ secrets.TARGET_USER }}
+          MESSAGE_TEXT: ${{ github.event.inputs.message }}
+        run: python send_hi.py
